@@ -4,7 +4,8 @@ require("dotenv").config();
 
 // Check if we're in development/preview mode (not production build)
 // Craco sets NODE_ENV=development for start, NODE_ENV=production for build
-const isDevServer = process.env.NODE_ENV !== "production";
+// DISABLED: The babel metadata plugin causes stack overflow with complex JSX
+const isDevServer = false; // Disabled to avoid babel plugin issues
 
 // Environment variable overrides
 const config = {
