@@ -1,115 +1,346 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-body {
-    margin: 0;
-    font-family:
-        -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen",
-        "Ubuntu", "Cantarell", "Fira Sans", "Droid Sans", "Helvetica Neue",
-        sans-serif;
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-}
+@layer base {
+  :root {
+    /* Alpha&Co Brand Colors - Deep Blue + Construction Orange */
+    --background: 0 0% 100%;
+    --foreground: 220 20% 10%;
+    
+    /* Primary - Deep Professional Blue */
+    --primary: 215 65% 15%;
+    --primary-foreground: 0 0% 100%;
+    --primary-light: 215 55% 25%;
+    --primary-dark: 215 70% 10%;
+    
+    /* Accent - Construction Orange */
+    --accent: 24 100% 50%;
+    --accent-foreground: 0 0% 100%;
+    --accent-light: 24 100% 60%;
+    --accent-dark: 24 95% 40%;
+    
+    /* Secondary - Neutral Gray */
+    --secondary: 220 14% 96%;
+    --secondary-foreground: 220 20% 15%;
+    
+    /* Muted for backgrounds */
+    --muted: 220 14% 96%;
+    --muted-foreground: 220 10% 45%;
+    
+    /* Card styling */
+    --card: 0 0% 100%;
+    --card-foreground: 220 20% 10%;
+    
+    /* Popover */
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 20% 10%;
+    
+    /* Destructive */
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    
+    /* Success */
+    --success: 142 70% 45%;
+    --success-foreground: 0 0% 100%;
+    
+    /* Warning */
+    --warning: 38 92% 50%;
+    --warning-foreground: 0 0% 100%;
+    
+    /* Border */
+    --border: 220 13% 91%;
+    --input: 220 13% 91%;
+    --ring: 215 65% 15%;
+    
+    /* Chart colors */
+    --chart-1: 24 100% 50%;
+    --chart-2: 215 65% 15%;
+    --chart-3: 142 70% 45%;
+    --chart-4: 38 92% 50%;
+    --chart-5: 280 60% 55%;
+    
+    /* Radius */
+    --radius: 0.5rem;
+    
+    /* Custom shadows */
+    --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+    --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+    --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+    --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+    
+    /* Sale badge */
+    --sale: 0 84% 60%;
+    --sale-foreground: 0 0% 100%;
+    
+    /* Stock states */
+    --in-stock: 142 70% 45%;
+    --low-stock: 38 92% 50%;
+    --out-of-stock: 0 84% 60%;
+  }
 
-code {
-    font-family:
-        source-code-pro, Menlo, Monaco, Consolas, "Courier New", monospace;
+  .dark {
+    --background: 220 20% 8%;
+    --foreground: 220 14% 96%;
+    
+    --primary: 215 65% 55%;
+    --primary-foreground: 0 0% 100%;
+    --primary-light: 215 55% 65%;
+    --primary-dark: 215 70% 45%;
+    
+    --accent: 24 100% 55%;
+    --accent-foreground: 0 0% 100%;
+    
+    --secondary: 220 14% 15%;
+    --secondary-foreground: 220 14% 96%;
+    
+    --muted: 220 14% 15%;
+    --muted-foreground: 220 10% 55%;
+    
+    --card: 220 18% 12%;
+    --card-foreground: 220 14% 96%;
+    
+    --popover: 220 18% 12%;
+    --popover-foreground: 220 14% 96%;
+    
+    --border: 220 13% 20%;
+    --input: 220 13% 20%;
+    --ring: 215 65% 55%;
+  }
 }
 
 @layer base {
-    :root {
-        --background: 0 0% 100%;
-        --foreground: 0 0% 3.9%;
-        --card: 0 0% 100%;
-        --card-foreground: 0 0% 3.9%;
-        --popover: 0 0% 100%;
-        --popover-foreground: 0 0% 3.9%;
-        --primary: 0 0% 9%;
-        --primary-foreground: 0 0% 98%;
-        --secondary: 0 0% 96.1%;
-        --secondary-foreground: 0 0% 9%;
-        --muted: 0 0% 96.1%;
-        --muted-foreground: 0 0% 45.1%;
-        --accent: 0 0% 96.1%;
-        --accent-foreground: 0 0% 9%;
-        --destructive: 0 84.2% 60.2%;
-        --destructive-foreground: 0 0% 98%;
-        --border: 0 0% 89.8%;
-        --input: 0 0% 89.8%;
-        --ring: 0 0% 3.9%;
-        --chart-1: 12 76% 61%;
-        --chart-2: 173 58% 39%;
-        --chart-3: 197 37% 24%;
-        --chart-4: 43 74% 66%;
-        --chart-5: 27 87% 67%;
-        --radius: 0.5rem;
-    }
-    .dark {
-        --background: 0 0% 3.9%;
-        --foreground: 0 0% 98%;
-        --card: 0 0% 3.9%;
-        --card-foreground: 0 0% 98%;
-        --popover: 0 0% 3.9%;
-        --popover-foreground: 0 0% 98%;
-        --primary: 0 0% 98%;
-        --primary-foreground: 0 0% 9%;
-        --secondary: 0 0% 14.9%;
-        --secondary-foreground: 0 0% 98%;
-        --muted: 0 0% 14.9%;
-        --muted-foreground: 0 0% 63.9%;
-        --accent: 0 0% 14.9%;
-        --accent-foreground: 0 0% 98%;
-        --destructive: 0 62.8% 30.6%;
-        --destructive-foreground: 0 0% 98%;
-        --border: 0 0% 14.9%;
-        --input: 0 0% 14.9%;
-        --ring: 0 0% 83.1%;
-        --chart-1: 220 70% 50%;
-        --chart-2: 160 60% 45%;
-        --chart-3: 30 80% 55%;
-        --chart-4: 280 65% 60%;
-        --chart-5: 340 75% 55%;
-    }
+  * {
+    @apply border-border;
+  }
+  
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  }
+  
+  /* Typography scale */
+  h1, .h1 {
+    @apply text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight tracking-tight;
+  }
+  
+  h2, .h2 {
+    @apply text-2xl sm:text-3xl font-semibold leading-tight;
+  }
+  
+  h3, .h3 {
+    @apply text-xl sm:text-2xl font-semibold leading-snug;
+  }
+  
+  h4, .h4 {
+    @apply text-lg sm:text-xl font-medium leading-snug;
+  }
+  
+  p {
+    @apply leading-relaxed;
+  }
 }
 
-@layer base {
-    * {
-        @apply border-border;
-    }
-    body {
-        @apply bg-background text-foreground;
-    }
+@layer components {
+  /* Container */
+  .container-wide {
+    @apply w-full max-w-[1536px] mx-auto px-4 sm:px-6 lg:px-8;
+  }
+  
+  /* Product card hover effect */
+  .product-card {
+    @apply bg-card rounded-lg border border-border overflow-hidden;
+    @apply hover:shadow-lg hover:border-primary/20;
+    transition: box-shadow 0.2s ease, border-color 0.2s ease;
+  }
+  
+  /* Sale badge */
+  .sale-badge {
+    @apply bg-[hsl(var(--sale))] text-[hsl(var(--sale-foreground))] px-2 py-0.5 text-xs font-semibold rounded;
+  }
+  
+  /* Stock indicators */
+  .stock-in {
+    @apply text-[hsl(var(--in-stock))];
+  }
+  
+  .stock-low {
+    @apply text-[hsl(var(--low-stock))];
+  }
+  
+  .stock-out {
+    @apply text-[hsl(var(--out-of-stock))];
+  }
+  
+  /* Price styling */
+  .price-current {
+    @apply text-lg font-bold text-foreground;
+  }
+  
+  .price-compare {
+    @apply text-sm text-muted-foreground line-through;
+  }
+  
+  .price-discount {
+    @apply text-sm font-medium text-[hsl(var(--sale))];
+  }
+  
+  /* Header sticky */
+  .header-sticky {
+    @apply sticky top-0 z-50 bg-background/95 backdrop-blur-sm border-b border-border;
+  }
+  
+  /* Mega menu panel */
+  .mega-menu-panel {
+    @apply absolute top-full left-0 w-full bg-background border-b border-border shadow-lg;
+  }
+  
+  /* Trust strip */
+  .trust-strip {
+    @apply bg-muted py-2 text-sm text-muted-foreground;
+  }
+  
+  /* Filter sidebar */
+  .filter-sidebar {
+    @apply sticky top-24 h-fit max-h-[calc(100vh-8rem)] overflow-y-auto;
+  }
+  
+  /* Quick view modal */
+  .quick-view-modal {
+    @apply fixed inset-0 z-50 flex items-center justify-center bg-black/60;
+  }
+  
+  /* Cart drawer */
+  .cart-drawer {
+    @apply fixed inset-y-0 right-0 z-50 w-full max-w-md bg-background shadow-xl;
+  }
+  
+  /* Compare bar */
+  .compare-bar {
+    @apply fixed bottom-0 left-0 right-0 z-40 bg-primary text-primary-foreground shadow-2xl;
+  }
+  
+  /* Mobile filter sheet */
+  .mobile-filter-sheet {
+    @apply fixed inset-x-0 bottom-0 z-50 bg-background rounded-t-xl shadow-2xl;
+  }
+  
+  /* VAT toggle */
+  .vat-toggle {
+    @apply flex items-center gap-2 px-3 py-1.5 rounded-full border border-border text-sm font-medium;
+    @apply hover:bg-secondary cursor-pointer;
+  }
+  
+  .vat-toggle.active {
+    @apply bg-primary text-primary-foreground border-primary;
+  }
+  
+  /* Breadcrumb */
+  .breadcrumb-item {
+    @apply text-sm text-muted-foreground hover:text-foreground;
+  }
+  
+  /* Image zoom container */
+  .image-zoom-container {
+    @apply relative overflow-hidden cursor-zoom-in;
+  }
+  
+  /* Skeleton loader */
+  .skeleton {
+    @apply animate-pulse bg-muted rounded;
+  }
 }
 
-@layer base {
-    [data-debug-wrapper="true"] {
-        display: contents !important;
+@layer utilities {
+  /* Animations */
+  .animate-fade-in {
+    animation: fadeIn 0.3s ease-in-out;
+  }
+  
+  .animate-slide-up {
+    animation: slideUp 0.3s ease-out;
+  }
+  
+  .animate-slide-down {
+    animation: slideDown 0.3s ease-out;
+  }
+  
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  
+  @keyframes slideUp {
+    from { 
+      opacity: 0;
+      transform: translateY(10px);
     }
+    to { 
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  @keyframes slideDown {
+    from { 
+      opacity: 0;
+      transform: translateY(-10px);
+    }
+    to { 
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  /* Focus visible ring */
+  .focus-ring {
+    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2;
+  }
+  
+  /* Truncate multi-line */
+  .line-clamp-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  
+  .line-clamp-3 {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+}
 
-    [data-debug-wrapper="true"] > * {
-        margin-left: inherit;
-        margin-right: inherit;
-        margin-top: inherit;
-        margin-bottom: inherit;
-        padding-left: inherit;
-        padding-right: inherit;
-        padding-top: inherit;
-        padding-bottom: inherit;
-        column-gap: inherit;
-        row-gap: inherit;
-        gap: inherit;
-        border-left-width: inherit;
-        border-right-width: inherit;
-        border-top-width: inherit;
-        border-bottom-width: inherit;
-        border-left-style: inherit;
-        border-right-style: inherit;
-        border-top-style: inherit;
-        border-bottom-style: inherit;
-        border-left-color: inherit;
-        border-right-color: inherit;
-        border-top-color: inherit;
-        border-bottom-color: inherit;
-    }
+/* Debug wrapper */
+@layer base {
+  [data-debug-wrapper="true"] {
+    display: contents !important;
+  }
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: hsl(var(--muted));
+}
+
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--muted-foreground) / 0.3);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--muted-foreground) / 0.5);
 }
