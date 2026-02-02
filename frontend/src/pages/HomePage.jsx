@@ -6,7 +6,6 @@ import {
   Search, 
   Truck, 
   ShieldCheck, 
-  Clock, 
   Users,
   Building,
   Zap,
@@ -14,17 +13,16 @@ import {
   Snowflake,
   Flame,
   Bath,
-  ArrowRight
+  ArrowRight,
+  CheckCircle2
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { Badge } from '@/components/ui/badge';
-import { Card, CardContent } from '@/components/ui/card';
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from '@/components/ui/carousel';
 import ProductCard from '@/components/product/ProductCard';
 import QuickViewModal from '@/components/product/QuickViewModal';
 import { useLanguageStore } from '@/store';
 import { useTranslation } from '@/data/translations';
-import { categories, products, getBestSellers, getProductsOnSale, blogPosts, applications, promotions } from '@/data/mockData';
+import { categories, getBestSellers, getProductsOnSale, blogPosts, applications, promotions } from '@/data/mockData';
 
 const iconMap = {
   Bath: Bath,
@@ -45,74 +43,101 @@ export const HomePage = () => {
 
   return (
     <div className="min-h-screen">
-      {/* Hero Section */}
-      <section className="relative bg-primary overflow-hidden">
-        <div className="absolute inset-0">
-          <img
-            src="https://images.unsplash.com/photo-1672541298906-4aeb3edd3520?w=1920&h=800&fit=crop"
-            alt="Construction site"
-            className="w-full h-full object-cover opacity-20"
-          />
-          <div className="absolute inset-0 bg-gradient-to-r from-primary via-primary/95 to-primary/80" />
-        </div>
-        
-        <div className="container-wide relative py-16 lg:py-24">
-          <div className="max-w-2xl">
+      {/* ========================================
+          HERO SECTION - Architectural Depth
+          ======================================== */}
+      <section className="hero-section">
+        <div className="container-wide relative py-20 lg:py-28">
+          <div className="hero-content max-w-3xl">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5 }}
             >
-              <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-primary-foreground leading-tight mb-4">
-                {t.hero.title}
+              {/* Eyebrow */}
+              <div className="flex items-center gap-3 mb-6">
+                <span className="h-px w-8 bg-accent" />
+                <span className="text-sm font-semibold text-white/70 uppercase tracking-wider">
+                  {locale === 'nl' ? 'Belgische leverancier sinds 1985' : 'Fournisseur belge depuis 1985'}
+                </span>
+              </div>
+
+              {/* Main Heading - Dominant */}
+              <h1 className="text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-extrabold text-white leading-none tracking-tighter mb-6">
+                {locale === 'nl' ? (
+                  <>
+                    Alles voor<br />
+                    <span className="text-accent">bouw</span>, sanitair<br />
+                    en elektriciteit
+                  </>
+                ) : (
+                  <>
+                    Tout pour la<br />
+                    <span className="text-accent">construction</span>,<br />
+                    sanitaire et électricité
+                  </>
+                )}
               </h1>
-              <p className="text-lg text-primary-foreground/80 mb-8">
+
+              {/* Subtext */}
+              <p className="text-lg text-white/70 mb-10 max-w-xl">
                 {t.hero.subtitle}
               </p>
-              
+
+              {/* CTAs - Clear hierarchy */}
               <div className="flex flex-col sm:flex-row gap-4">
-                <Button variant="hero" size="xl" asChild>
+                <Button variant="hero-primary" size="xl" asChild>
                   <Link to="/collecties/bouwmaterialen">
                     {t.hero.ctaPrimary}
-                    <ChevronRight className="h-5 w-5 ml-1" />
+                    <ArrowRight className="h-5 w-5 ml-2" />
                   </Link>
                 </Button>
-                <Button variant="hero-outline" size="xl" className="border-primary-foreground/30 text-primary-foreground hover:bg-primary-foreground hover:text-primary" asChild>
+                <Button variant="hero-secondary" size="xl" asChild>
                   <Link to="/zoeken">
                     <Search className="h-5 w-5 mr-2" />
                     {t.hero.ctaSecondary}
                   </Link>
                 </Button>
               </div>
-            </motion.div>
 
-            {/* Quick stats */}
-            <div className="flex flex-wrap gap-6 mt-10 pt-10 border-t border-primary-foreground/20">
-              <div className="text-primary-foreground">
-                <p className="text-2xl font-bold">1000+</p>
-                <p className="text-sm text-primary-foreground/70">{t.products}</p>
+              {/* Stats Row */}
+              <div className="grid grid-cols-3 gap-8 mt-16 pt-8 border-t border-white/10">
+                <div>
+                  <p className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">1000+</p>
+                  <p className="text-sm text-white/60 mt-1 font-medium">{t.products}</p>
+                </div>
+                <div>
+                  <p className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">24u</p>
+                  <p className="text-sm text-white/60 mt-1 font-medium">{locale === 'nl' ? 'Levering' : 'Livraison'}</p>
+                </div>
+                <div>
+                  <p className="text-3xl sm:text-4xl font-extrabold text-accent tracking-tight">B2B</p>
+                  <p className="text-sm text-white/60 mt-1 font-medium">{locale === 'nl' ? 'Prijzen' : 'Prix'}</p>
+                </div>
               </div>
-              <div className="text-primary-foreground">
-                <p className="text-2xl font-bold">24h</p>
-                <p className="text-sm text-primary-foreground/70">{t.trustStrip.delivery}</p>
-              </div>
-              <div className="text-primary-foreground">
-                <p className="text-2xl font-bold">B2B</p>
-                <p className="text-sm text-primary-foreground/70">{t.whyUsPoints.b2b}</p>
-              </div>
-            </div>
+            </motion.div>
           </div>
         </div>
       </section>
 
-      {/* Categories Grid */}
-      <section className="py-12 lg:py-16 bg-background">
+      {/* ========================================
+          CATEGORIES - Clean Grid
+          ======================================== */}
+      <section className="py-16 lg:py-20 bg-background">
         <div className="container-wide">
-          <div className="flex items-center justify-between mb-8">
-            <h2 className="text-2xl sm:text-3xl font-semibold">{t.shopCategories}</h2>
-            <Link to="/collecties" className="text-accent font-medium flex items-center gap-1 hover:gap-2 transition-all">
+          <div className="flex items-end justify-between mb-10">
+            <div className="accent-line-left">
+              <h2 className="text-2xl sm:text-3xl font-bold tracking-tight">{t.shopCategories}</h2>
+              <p className="text-muted-foreground mt-1">
+                {locale === 'nl' ? 'Bekijk ons complete assortiment' : 'Découvrez notre gamme complète'}
+              </p>
+            </div>
+            <Link 
+              to="/collecties" 
+              className="hidden sm:flex items-center gap-2 text-sm font-semibold text-accent hover:text-accent-dark transition-colors"
+            >
               {t.viewAll}
-              <ChevronRight className="h-4 w-4" />
+              <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
           
@@ -126,20 +151,24 @@ export const HomePage = () => {
               >
                 <Link
                   to={`/collecties/${category.slug}`}
-                  className="group block relative aspect-square rounded-lg overflow-hidden bg-muted"
+                  className="group block relative aspect-[4/5] overflow-hidden bg-muted"
                 >
                   <img
                     src={category.image}
                     alt={category.name[locale]}
-                    className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-110"
+                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
                     loading="lazy"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
-                  <div className="absolute bottom-0 left-0 right-0 p-3">
-                    <h3 className="font-semibold text-sm text-white">
+                  <div className="absolute inset-0 bg-gradient-to-t from-primary via-primary/40 to-transparent" />
+                  
+                  {/* Accent line on hover */}
+                  <div className="absolute bottom-0 left-0 w-full h-1 bg-accent scale-x-0 group-hover:scale-x-100 transition-transform origin-left" />
+                  
+                  <div className="absolute bottom-0 left-0 right-0 p-4">
+                    <h3 className="font-bold text-sm text-white tracking-tight">
                       {category.name[locale]}
                     </h3>
-                    <p className="text-xs text-white/70 mt-0.5">
+                    <p className="text-xs text-white/60 mt-0.5 font-medium">
                       {category.subcategories?.length} {locale === 'nl' ? 'subcategorieën' : 'sous-catégories'}
                     </p>
                   </div>
@@ -150,14 +179,24 @@ export const HomePage = () => {
         </div>
       </section>
 
-      {/* Best Sellers */}
-      <section className="py-12 lg:py-16 bg-muted/50">
+      {/* ========================================
+          BEST SELLERS - Carousel
+          ======================================== */}
+      <section className="py-16 lg:py-20 bg-secondary/30">
         <div className="container-wide">
-          <div className="flex items-center justify-between mb-8">
-            <h2 className="text-2xl sm:text-3xl font-semibold">{t.bestSellers}</h2>
-            <Link to="/collecties?sort=best-sellers" className="text-accent font-medium flex items-center gap-1 hover:gap-2 transition-all">
+          <div className="flex items-end justify-between mb-10">
+            <div className="accent-line-left">
+              <h2 className="text-2xl sm:text-3xl font-bold tracking-tight">{t.bestSellers}</h2>
+              <p className="text-muted-foreground mt-1">
+                {locale === 'nl' ? 'Meest populaire producten' : 'Produits les plus populaires'}
+              </p>
+            </div>
+            <Link 
+              to="/collecties?sort=best-sellers" 
+              className="hidden sm:flex items-center gap-2 text-sm font-semibold text-accent hover:text-accent-dark transition-colors"
+            >
               {t.viewAll}
-              <ChevronRight className="h-4 w-4" />
+              <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
 
@@ -172,37 +211,94 @@ export const HomePage = () => {
                 </CarouselItem>
               ))}
             </CarouselContent>
-            <CarouselPrevious className="hidden sm:flex -left-4" />
-            <CarouselNext className="hidden sm:flex -right-4" />
+            <CarouselPrevious className="hidden sm:flex -left-4 bg-background border-border hover:border-accent hover:text-accent" />
+            <CarouselNext className="hidden sm:flex -right-4 bg-background border-border hover:border-accent hover:text-accent" />
           </Carousel>
         </div>
       </section>
 
-      {/* Promotions Banner */}
-      <section className="py-12 lg:py-16 bg-background">
+      {/* ========================================
+          WHY ALPHA&CO - Trust Section
+          ======================================== */}
+      <section className="py-16 lg:py-20 bg-primary text-primary-foreground">
         <div className="container-wide">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            <div>
+              <span className="text-accent font-semibold text-sm uppercase tracking-wider">
+                {locale === 'nl' ? 'Waarom kiezen voor' : 'Pourquoi choisir'}
+              </span>
+              <h2 className="text-3xl sm:text-4xl font-extrabold mt-3 tracking-tight">
+                Alpha&Co Bouwmaterialen
+              </h2>
+              <p className="text-white/70 mt-4 text-lg">
+                {locale === 'nl'
+                  ? 'Al meer dan 35 jaar uw betrouwbare partner voor bouwmaterialen, elektriciteit en sanitair in België.'
+                  : 'Votre partenaire fiable depuis plus de 35 ans pour les matériaux de construction en Belgique.'
+                }
+              </p>
+            </div>
+            
+            <div className="grid grid-cols-2 gap-4">
+              {[
+                { icon: Building, label: t.whyUsPoints.belgian, desc: locale === 'nl' ? 'Lokale expertise' : 'Expertise locale' },
+                { icon: Users, label: t.whyUsPoints.b2b, desc: locale === 'nl' ? 'Excl. btw prijzen' : 'Prix hors TVA' },
+                { icon: Truck, label: t.whyUsPoints.service, desc: locale === 'nl' ? '1-3 werkdagen' : '1-3 jours' },
+                { icon: ShieldCheck, label: t.whyUsPoints.expertise, desc: locale === 'nl' ? 'Technisch advies' : 'Conseils techniques' },
+              ].map((item, i) => (
+                <div key={i} className="bg-white/5 border border-white/10 p-5">
+                  <item.icon className="h-8 w-8 text-accent mb-3" />
+                  <h3 className="font-bold text-white">{item.label}</h3>
+                  <p className="text-sm text-white/60 mt-1">{item.desc}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ========================================
+          PROMOTIONS
+          ======================================== */}
+      <section className="py-16 lg:py-20 bg-background">
+        <div className="container-wide">
+          <div className="flex items-end justify-between mb-10">
+            <div className="accent-line-left">
+              <div className="flex items-center gap-3">
+                <h2 className="text-2xl sm:text-3xl font-bold tracking-tight">{t.promotions}</h2>
+                <span className="badge-sale">Sale</span>
+              </div>
+              <p className="text-muted-foreground mt-1">
+                {locale === 'nl' ? 'Actuele aanbiedingen' : 'Offres actuelles'}
+              </p>
+            </div>
+          </div>
+
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {promotions.map((promo) => (
               <Link
                 key={promo.id}
                 to={promo.link}
-                className="group relative rounded-lg overflow-hidden aspect-[2/1]"
+                className="group relative aspect-[2.5/1] overflow-hidden bg-muted"
               >
                 <img
                   src={promo.image}
                   alt={promo.title[locale]}
                   className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                 />
-                <div className="absolute inset-0 bg-gradient-to-r from-black/70 to-transparent" />
-                <div className="absolute inset-0 p-6 flex flex-col justify-center">
-                  <Badge variant="accent" className="w-fit mb-2">{promo.badge}</Badge>
-                  <h3 className="text-xl lg:text-2xl font-bold text-white mb-1">
+                <div className="absolute inset-0 bg-gradient-to-r from-primary/90 via-primary/60 to-transparent" />
+                
+                {/* Accent line */}
+                <div className="absolute left-0 top-0 bottom-0 w-1 bg-accent" />
+                
+                <div className="absolute inset-0 p-6 sm:p-8 flex flex-col justify-center">
+                  <span className="badge-sale w-fit mb-3">{promo.badge}</span>
+                  <h3 className="text-xl lg:text-2xl font-bold text-white tracking-tight">
                     {promo.title[locale]}
                   </h3>
-                  <p className="text-white/80 text-sm">
+                  <p className="text-white/70 text-sm mt-1">
                     {promo.subtitle[locale]}
                   </p>
-                  <span className="mt-4 text-white font-medium flex items-center gap-2 group-hover:gap-3 transition-all">
+                  <span className="mt-4 text-accent font-semibold text-sm uppercase tracking-wider flex items-center gap-2 group-hover:gap-3 transition-all">
                     {t.viewAll}
                     <ArrowRight className="h-4 w-4" />
                   </span>
@@ -213,74 +309,24 @@ export const HomePage = () => {
         </div>
       </section>
 
-      {/* Why Alpha&Co */}
-      <section className="py-12 lg:py-16 bg-secondary">
+      {/* ========================================
+          SALE PRODUCTS
+          ======================================== */}
+      <section className="py-16 lg:py-20 bg-secondary/30">
         <div className="container-wide">
-          <h2 className="text-2xl sm:text-3xl font-semibold text-center mb-8">{t.whyUs}</h2>
-          
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
-            <Card className="border-0 shadow-sm">
-              <CardContent className="p-6 text-center">
-                <div className="w-12 h-12 rounded-full bg-accent/10 flex items-center justify-center mx-auto mb-3">
-                  <Building className="h-6 w-6 text-accent" />
-                </div>
-                <h3 className="font-semibold mb-1">{t.whyUsPoints.belgian}</h3>
-                <p className="text-sm text-muted-foreground">
-                  {locale === 'nl' ? 'Lokale service' : 'Service local'}
-                </p>
-              </CardContent>
-            </Card>
-            
-            <Card className="border-0 shadow-sm">
-              <CardContent className="p-6 text-center">
-                <div className="w-12 h-12 rounded-full bg-accent/10 flex items-center justify-center mx-auto mb-3">
-                  <Users className="h-6 w-6 text-accent" />
-                </div>
-                <h3 className="font-semibold mb-1">{t.whyUsPoints.b2b}</h3>
-                <p className="text-sm text-muted-foreground">
-                  {locale === 'nl' ? 'Excl. btw prijzen' : 'Prix hors TVA'}
-                </p>
-              </CardContent>
-            </Card>
-            
-            <Card className="border-0 shadow-sm">
-              <CardContent className="p-6 text-center">
-                <div className="w-12 h-12 rounded-full bg-accent/10 flex items-center justify-center mx-auto mb-3">
-                  <Truck className="h-6 w-6 text-accent" />
-                </div>
-                <h3 className="font-semibold mb-1">{t.whyUsPoints.service}</h3>
-                <p className="text-sm text-muted-foreground">
-                  {locale === 'nl' ? '1-3 werkdagen' : '1-3 jours ouvrables'}
-                </p>
-              </CardContent>
-            </Card>
-            
-            <Card className="border-0 shadow-sm">
-              <CardContent className="p-6 text-center">
-                <div className="w-12 h-12 rounded-full bg-accent/10 flex items-center justify-center mx-auto mb-3">
-                  <ShieldCheck className="h-6 w-6 text-accent" />
-                </div>
-                <h3 className="font-semibold mb-1">{t.whyUsPoints.expertise}</h3>
-                <p className="text-sm text-muted-foreground">
-                  {locale === 'nl' ? 'Advies op maat' : 'Conseils personnalisés'}
-                </p>
-              </CardContent>
-            </Card>
-          </div>
-        </div>
-      </section>
-
-      {/* On Sale Products */}
-      <section className="py-12 lg:py-16 bg-background">
-        <div className="container-wide">
-          <div className="flex items-center justify-between mb-8">
-            <div className="flex items-center gap-3">
-              <h2 className="text-2xl sm:text-3xl font-semibold">{t.promotions}</h2>
-              <Badge variant="sale" className="text-sm">Sale</Badge>
+          <div className="flex items-end justify-between mb-10">
+            <div className="accent-line-left">
+              <h2 className="text-2xl sm:text-3xl font-bold tracking-tight">{t.onSale}</h2>
+              <p className="text-muted-foreground mt-1">
+                {locale === 'nl' ? 'Scherpe prijzen' : 'Prix compétitifs'}
+              </p>
             </div>
-            <Link to="/collecties?filter=sale" className="text-accent font-medium flex items-center gap-1 hover:gap-2 transition-all">
+            <Link 
+              to="/collecties?filter=sale" 
+              className="hidden sm:flex items-center gap-2 text-sm font-semibold text-accent hover:text-accent-dark transition-colors"
+            >
               {t.viewAll}
-              <ChevronRight className="h-4 w-4" />
+              <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
 
@@ -296,10 +342,17 @@ export const HomePage = () => {
         </div>
       </section>
 
-      {/* Shop by Application */}
-      <section className="py-12 lg:py-16 bg-muted/50">
+      {/* ========================================
+          SHOP BY APPLICATION
+          ======================================== */}
+      <section className="py-16 lg:py-20 bg-background">
         <div className="container-wide">
-          <h2 className="text-2xl sm:text-3xl font-semibold text-center mb-8">{t.shopByNeed}</h2>
+          <div className="text-center mb-12">
+            <span className="text-accent font-semibold text-sm uppercase tracking-wider">
+              {locale === 'nl' ? 'Projecten' : 'Projets'}
+            </span>
+            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight mt-2">{t.shopByNeed}</h2>
+          </div>
           
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
             {applications.map((app) => {
@@ -308,12 +361,12 @@ export const HomePage = () => {
                 <Link
                   key={app.id}
                   to={`/toepassingen/${app.slug}`}
-                  className="group flex flex-col items-center p-4 rounded-lg bg-background border border-border hover:border-accent hover:shadow-md transition-all"
+                  className="group flex flex-col items-center p-5 bg-card border border-border hover:border-accent transition-colors"
                 >
-                  <div className="w-12 h-12 rounded-full bg-accent/10 flex items-center justify-center mb-3 group-hover:bg-accent/20 transition-colors">
-                    <IconComponent className="h-6 w-6 text-accent" />
+                  <div className="w-12 h-12 flex items-center justify-center text-muted-foreground group-hover:text-accent transition-colors">
+                    <IconComponent className="h-8 w-8" />
                   </div>
-                  <h3 className="text-sm font-medium text-center">{app.name[locale]}</h3>
+                  <h3 className="text-sm font-semibold text-center mt-3 tracking-tight">{app.name[locale]}</h3>
                 </Link>
               );
             })}
@@ -321,14 +374,24 @@ export const HomePage = () => {
         </div>
       </section>
 
-      {/* Blog/Advice Section */}
-      <section className="py-12 lg:py-16 bg-background">
+      {/* ========================================
+          BLOG / ADVICE
+          ======================================== */}
+      <section className="py-16 lg:py-20 bg-secondary/30">
         <div className="container-wide">
-          <div className="flex items-center justify-between mb-8">
-            <h2 className="text-2xl sm:text-3xl font-semibold">{t.advice}</h2>
-            <Link to="/blog" className="text-accent font-medium flex items-center gap-1 hover:gap-2 transition-all">
+          <div className="flex items-end justify-between mb-10">
+            <div className="accent-line-left">
+              <h2 className="text-2xl sm:text-3xl font-bold tracking-tight">{t.advice}</h2>
+              <p className="text-muted-foreground mt-1">
+                {locale === 'nl' ? 'Tips van onze experts' : 'Conseils de nos experts'}
+              </p>
+            </div>
+            <Link 
+              to="/blog" 
+              className="hidden sm:flex items-center gap-2 text-sm font-semibold text-accent hover:text-accent-dark transition-colors"
+            >
               {t.viewAll}
-              <ChevronRight className="h-4 w-4" />
+              <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
 
@@ -337,28 +400,26 @@ export const HomePage = () => {
               <Link
                 key={post.id}
                 to={`/blog/${post.slug}`}
-                className="group block rounded-lg overflow-hidden border border-border hover:border-accent transition-colors"
+                className="group block bg-card border border-border overflow-hidden hover:border-accent transition-colors"
               >
                 <div className="aspect-video overflow-hidden">
                   <img
                     src={post.image}
                     alt={post.title[locale]}
-                    className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                     loading="lazy"
                   />
                 </div>
-                <div className="p-4">
-                  <Badge variant="tag" className="mb-2">{post.category}</Badge>
-                  <h3 className="font-semibold mb-2 group-hover:text-accent transition-colors">
+                <div className="p-5">
+                  <span className="text-xs font-semibold text-accent uppercase tracking-wider">
+                    {post.category}
+                  </span>
+                  <h3 className="font-bold mt-2 group-hover:text-accent transition-colors tracking-tight">
                     {post.title[locale]}
                   </h3>
-                  <p className="text-sm text-muted-foreground line-clamp-2">
+                  <p className="text-sm text-muted-foreground mt-2 line-clamp-2">
                     {post.excerpt[locale]}
                   </p>
-                  <span className="mt-3 text-sm font-medium text-accent flex items-center gap-1 group-hover:gap-2 transition-all">
-                    {t.readMore}
-                    <ArrowRight className="h-3 w-3" />
-                  </span>
                 </div>
               </Link>
             ))}
