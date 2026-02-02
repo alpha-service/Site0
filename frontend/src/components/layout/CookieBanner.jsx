@@ -9,7 +9,6 @@ import { cn } from '@/lib/utils';
 export const CookieBanner = () => {
   const { locale } = useLanguageStore();
   const t = useTranslation(locale);
-  const [isVisible, setIsVisible] = useState(false);
   const [showSettings, setShowSettings] = useState(false);
   const [preferences, setPreferences] = useState({
     necessary: true, // Always true, can't be disabled
