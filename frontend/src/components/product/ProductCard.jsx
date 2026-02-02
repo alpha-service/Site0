@@ -48,9 +48,7 @@ export const ProductCard = ({ product, onQuickView }) => {
   const handleToggleCompare = (e) => {
     e.preventDefault();
     e.stopPropagation();
-    if (!isComparing && !canAddMore()) {
-      return; // Max reached
-    }
+    if (!isComparing && !canAddMore()) return;
     toggleCompare(product);
   };
 
@@ -60,134 +58,127 @@ export const ProductCard = ({ product, onQuickView }) => {
     onQuickView?.(product);
   };
 
-  const stockLabel = {
-    'in-stock': { text: t.inStock, variant: 'in-stock' },
-    'low-stock': { text: t.lowStock, variant: 'low-stock' },
-    'out-of-stock': { text: t.outOfStock, variant: 'out-of-stock' },
-  }[product.stock] || { text: t.inStock, variant: 'in-stock' };
+  const stockConfig = {
+    'in-stock': { text: t.inStock, badgeClass: 'badge-stock badge-stock-in' },
+    'low-stock': { text: t.lowStock, badgeClass: 'badge-stock badge-stock-low' },
+    'out-of-stock': { text: t.outOfStock, badgeClass: 'badge-stock badge-stock-out' },
+  }[product.stock] || { text: t.inStock, badgeClass: 'badge-stock badge-stock-in' };
 
   return (
-    <div className="product-card group relative flex flex-col">
-      {/* Badges */}
-      <div className="absolute top-3 left-3 z-10 flex flex-col gap-1">
-        {product.isOnSale && discountPercent > 0 && (
-          <Badge variant="sale">-{discountPercent}%</Badge>
-        )}
-        {product.isBestSeller && (
-          <Badge variant="accent">
-            {locale === 'nl' ? 'Best seller' : 'Meilleure vente'}
-          </Badge>
-        )}
-      </div>
+    <article className="product-card group">
+      {/* Image Container */}
+      <div className="product-card-image">
+        {/* Badges - Top Left */}
+        <div className="product-card-badges">
+          {product.isOnSale && discountPercent > 0 && (
+            <span className="badge-sale">-{discountPercent}%</span>
+          )}
+          {product.isBestSeller && (
+            <span className="badge-bestseller">
+              {locale === 'nl' ? 'TOP' : 'TOP'}
+            </span>
+          )}
+        </div>
 
-      {/* Action buttons */}
-      <div className="absolute top-3 right-3 z-10 flex flex-col gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
-        <Button
-          variant="secondary"
-          size="icon-sm"
-          className={cn(
-            "bg-background/90 backdrop-blur-sm shadow-sm",
-            isWishlisted && "text-sale"
-          )}
-          onClick={handleToggleWishlist}
-        >
-          <Heart className={cn("h-4 w-4", isWishlisted && "fill-current")} />
-        </Button>
-        <Button
-          variant="secondary"
-          size="icon-sm"
-          className={cn(
-            "bg-background/90 backdrop-blur-sm shadow-sm",
-            isComparing && "text-primary bg-primary/10"
-          )}
-          onClick={handleToggleCompare}
-          disabled={!isComparing && !canAddMore()}
-        >
-          {isComparing ? <Check className="h-4 w-4" /> : <Scale className="h-4 w-4" />}
-        </Button>
-        {onQuickView && (
-          <Button
-            variant="secondary"
-            size="icon-sm"
-            className="bg-background/90 backdrop-blur-sm shadow-sm"
-            onClick={handleQuickView}
+        {/* Quick Actions - Top Right */}
+        <div className="product-card-actions">
+          <button
+            onClick={handleToggleWishlist}
+            className={cn(
+              "w-8 h-8 flex items-center justify-center bg-white border border-border transition-colors",
+              isWishlisted ? "text-sale border-sale" : "text-muted-foreground hover:text-foreground hover:border-foreground"
+            )}
           >
-            <Eye className="h-4 w-4" />
-          </Button>
-        )}
-      </div>
+            <Heart className={cn("h-4 w-4", isWishlisted && "fill-current")} />
+          </button>
+          <button
+            onClick={handleToggleCompare}
+            disabled={!isComparing && !canAddMore()}
+            className={cn(
+              "w-8 h-8 flex items-center justify-center bg-white border border-border transition-colors",
+              isComparing ? "text-accent border-accent" : "text-muted-foreground hover:text-foreground hover:border-foreground",
+              !isComparing && !canAddMore() && "opacity-50 cursor-not-allowed"
+            )}
+          >
+            {isComparing ? <Check className="h-4 w-4" /> : <Scale className="h-4 w-4" />}
+          </button>
+          {onQuickView && (
+            <button
+              onClick={handleQuickView}
+              className="w-8 h-8 flex items-center justify-center bg-white border border-border text-muted-foreground hover:text-foreground hover:border-foreground transition-colors"
+            >
+              <Eye className="h-4 w-4" />
+            </button>
+          )}
+        </div>
 
-      {/* Image */}
-      <Link to={`/producten/${product.slug}`} className="relative aspect-square overflow-hidden">
-        <img
-          src={product.images[0]}
-          alt={product.name[locale]}
-          className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
-          loading="lazy"
-        />
-      </Link>
+        <Link to={`/producten/${product.slug}`}>
+          <img
+            src={product.images[0]}
+            alt={product.name[locale]}
+            loading="lazy"
+          />
+        </Link>
+      </div>
 
       {/* Content */}
-      <div className="flex flex-col flex-1 p-4">
+      <div className="product-card-content">
         {/* Brand */}
-        <p className="text-xs text-muted-foreground mb-1">{product.brand}</p>
+        <span className="product-card-brand">{product.brand}</span>
 
         {/* Title */}
         <Link to={`/producten/${product.slug}`}>
-          <h3 className="font-medium text-sm leading-snug line-clamp-2 hover:text-primary transition-colors mb-2">
+          <h3 className="product-card-title">
             {product.name[locale]}
           </h3>
         </Link>
 
-        {/* Key spec if available */}
-        {product.specs && Object.entries(product.specs).slice(0, 1).map(([key, value]) => (
-          <p key={key} className="text-xs text-muted-foreground mb-2">
-            {typeof value === 'object' ? value[locale] : value}
-          </p>
-        ))}
+        {/* SKU - Technical */}
+        <span className="product-card-meta">{product.sku}</span>
 
-        {/* Price & Stock - pushed to bottom */}
-        <div className="mt-auto">
-          {/* Price */}
-          <div className="mb-2">
-            <div className="flex items-baseline gap-2">
-              <span className="text-lg font-bold text-foreground">
+        {/* Price Block with Accent Line */}
+        <div className="product-card-price">
+          <div className="price-block">
+            <div className="flex items-baseline flex-wrap">
+              <span className="price-current text-xl">
                 {formatPrice(displayPrice)}
               </span>
               {displayOriginalPrice && (
-                <span className="text-sm text-muted-foreground line-through">
+                <span className="price-compare">
                   {formatPrice(displayOriginalPrice)}
                 </span>
               )}
             </div>
-            <p className="text-xs text-muted-foreground">
+            <span className="price-vat">
               {mode === 'b2c' ? t.inclVat : t.exclVat}
-            </p>
+            </span>
           </div>
+        </div>
 
-          {/* Stock & Delivery */}
-          <div className="flex items-center gap-2 mb-3">
-            <Badge variant={stockLabel.variant} className="text-xs">
-              <Package className="h-3 w-3 mr-1" />
-              {stockLabel.text}
-            </Badge>
-          </div>
-
-          {/* Quick Add Button */}
-          {product.stock !== 'out-of-stock' && (
-            <Button
-              variant="quick-add"
-              size="sm"
-              className="w-full"
-              onClick={handleQuickAdd}
-            >
-              <Plus className="h-4 w-4" />
-              {t.quickAdd}
-            </Button>
-          )}
+        {/* Stock Status */}
+        <div className="flex items-center gap-2 mt-3">
+          <span className={stockConfig.badgeClass}>
+            <span className="w-1.5 h-1.5 rounded-full bg-current" />
+            {stockConfig.text}
+          </span>
         </div>
       </div>
-    </div>
+
+      {/* Action Zone Footer */}
+      {product.stock !== 'out-of-stock' && (
+        <div className="product-card-footer">
+          <Button
+            variant="quick-add"
+            size="sm"
+            className="w-full h-9"
+            onClick={handleQuickAdd}
+          >
+            <Plus className="h-3.5 w-3.5" />
+            {t.quickAdd}
+          </Button>
+        </div>
+      )}
+    </article>
   );
 };
 
