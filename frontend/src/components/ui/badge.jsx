@@ -4,36 +4,43 @@ import { cva } from "class-variance-authority";
 import { cn } from "@/lib/utils"
 
 const badgeVariants = cva(
-  "inline-flex items-center rounded-md border px-2 py-0.5 text-xs font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2",
+  "inline-flex items-center font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2",
   {
     variants: {
       variant: {
         default:
-          "border-transparent bg-primary text-primary-foreground shadow hover:bg-primary/80",
+          "bg-primary text-primary-foreground text-xs uppercase tracking-wider px-2 py-1",
         secondary:
-          "border-transparent bg-secondary text-secondary-foreground hover:bg-secondary/80",
+          "bg-secondary text-secondary-foreground text-xs px-2 py-1",
         destructive:
-          "border-transparent bg-destructive text-destructive-foreground shadow hover:bg-destructive/80",
-        outline: "text-foreground border-border",
-        // Custom variants for e-commerce
+          "bg-destructive text-destructive-foreground text-xs px-2 py-1",
+        outline: 
+          "border border-border text-foreground text-xs px-2 py-1",
+        // Sale - Bold, attention-grabbing
         sale:
-          "border-transparent bg-sale text-sale-foreground shadow font-bold",
-        success:
-          "border-transparent bg-success text-success-foreground",
-        warning:
-          "border-transparent bg-warning text-warning-foreground",
+          "bg-sale text-sale-foreground text-xs font-bold uppercase tracking-wider px-2 py-1",
+        // Best seller
+        bestseller:
+          "bg-primary text-primary-foreground text-xs font-bold uppercase tracking-wider px-2 py-1",
+        // Accent
         accent:
-          "border-transparent bg-accent text-accent-foreground",
-        // Stock badges
+          "bg-accent text-accent-foreground text-xs font-bold uppercase tracking-wider px-2 py-1",
+        // Success
+        success:
+          "bg-success text-success-foreground text-xs font-semibold px-2 py-1",
+        // Warning
+        warning:
+          "bg-warning text-warning-foreground text-xs font-semibold px-2 py-1",
+        // Stock status badges
         "in-stock":
-          "border-transparent bg-success/10 text-success font-medium",
+          "bg-success/10 text-success text-xs font-semibold px-2 py-1",
         "low-stock":
-          "border-transparent bg-warning/10 text-warning font-medium",
+          "bg-warning/10 text-warning text-xs font-semibold px-2 py-1",
         "out-of-stock":
-          "border-transparent bg-destructive/10 text-destructive font-medium",
-        // Category/tag badge
+          "bg-destructive/10 text-destructive text-xs font-semibold px-2 py-1",
+        // Tag - Subtle
         tag:
-          "border-border bg-muted text-muted-foreground hover:bg-secondary",
+          "bg-muted text-muted-foreground text-xs px-2 py-1 border border-border",
       },
     },
     defaultVariants: {
