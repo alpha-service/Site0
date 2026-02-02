@@ -101,3 +101,125 @@
 #====================================================================================================
 # Testing Data - Main Agent and testing sub agent both should log testing data below this section
 #====================================================================================================
+
+user_problem_statement: "Test the Alpha&Co Bouwmaterialen e-commerce storefront at https://alpha-builder-1.preview.emergentagent.com - This is a construction materials e-commerce store for Belgium (NL/FR) with B2B/B2C pricing."
+
+frontend:
+  - task: "Homepage functionality"
+    implemented: true
+    working: "NA"
+    file: "/app/frontend/src/pages/HomePage.jsx"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+      - working: "NA"
+        agent: "testing"
+        comment: "Initial testing - need to verify hero section, category grid, best sellers carousel, trust indicators, promotions section, and footer"
+
+  - task: "Collection/Category Page functionality"
+    implemented: true
+    working: "NA"
+    file: "/app/frontend/src/pages/CollectionPage.jsx"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+      - working: "NA"
+        agent: "testing"
+        comment: "Initial testing - need to verify filter sidebar, sorting dropdown, product cards with Quick Add, subcategory pills, pagination"
+
+  - task: "Product Detail Page functionality"
+    implemented: true
+    working: "NA"
+    file: "/app/frontend/src/pages/ProductPage.jsx"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+      - working: "NA"
+        agent: "testing"
+        comment: "Initial testing - need to verify product image with zoom, price with sale badge, stock indicator, quantity selector, add to cart/wishlist/compare buttons, tabs, related products"
+
+  - task: "Cart Drawer functionality"
+    implemented: true
+    working: "NA"
+    file: "/app/frontend/src/components/layout/CartDrawer.jsx"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+      - working: "NA"
+        agent: "testing"
+        comment: "Initial testing - need to verify cart drawer opens, quantity controls, remove items, subtotal calculation, checkout button"
+
+  - task: "Header Features"
+    implemented: true
+    working: "NA"
+    file: "/app/frontend/src/components/layout/Header.jsx"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+      - working: "NA"
+        agent: "testing"
+        comment: "Initial testing - need to verify search bar with predictive search, B2C/B2B toggle, language toggle, wishlist/compare/cart icons with counters"
+
+  - task: "Compare Feature"
+    implemented: true
+    working: "NA"
+    file: "/app/frontend/src/pages/ComparePage.jsx"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+      - working: "NA"
+        agent: "testing"
+        comment: "Initial testing - need to verify add products to compare, compare drawer opens, compare page shows comparison table"
+
+  - task: "Cookie Banner"
+    implemented: true
+    working: "NA"
+    file: "/app/frontend/src/components/layout/CookieBanner.jsx"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+      - working: "NA"
+        agent: "testing"
+        comment: "Initial testing - need to verify shows on first visit, accept/reject buttons work, settings customization"
+
+  - task: "Mobile Responsiveness"
+    implemented: true
+    working: "NA"
+    file: "/app/frontend/src/components/layout/MobileMenu.jsx"
+    stuck_count: 0
+    priority: "medium"
+    needs_retesting: true
+    status_history:
+      - working: "NA"
+        agent: "testing"
+        comment: "Initial testing - need to verify mobile menu opens, search overlay works, products stack properly at 375px width"
+
+metadata:
+  created_by: "testing_agent"
+  version: "1.0"
+  test_sequence: 1
+
+test_plan:
+  current_focus:
+    - "Homepage functionality"
+    - "Collection/Category Page functionality"
+    - "Product Detail Page functionality"
+    - "Cart Drawer functionality"
+    - "Header Features"
+    - "Compare Feature"
+    - "Cookie Banner"
+    - "Mobile Responsiveness"
+  stuck_tasks: []
+  test_all: true
+  test_priority: "high_first"
+
+agent_communication:
+  - agent: "testing"
+    message: "Starting comprehensive testing of Alpha&Co Bouwmaterialen e-commerce storefront. Will test all major functionality including homepage, collection pages, product details, cart, header features, compare functionality, cookie banner, and mobile responsiveness."
