@@ -321,7 +321,7 @@
      HEADER - Professional
      ======================================== */
   .header-main {
-    @apply sticky top-0 z-50 bg-background/98 backdrop-blur-sm border-b border-border;
+    @apply sticky top-0 z-50 bg-background backdrop-blur-sm border-b border-border;
   }
   
   .header-trust-strip {
