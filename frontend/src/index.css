@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -6,108 +6,92 @@
 
 @layer base {
   :root {
-    /* Alpha&Co Brand Colors - Deep Blue + Construction Orange */
-    --background: 0 0% 100%;
-    --foreground: 220 20% 10%;
+    /* Alpha&Co Brand - Professional Construction */
+    --background: 0 0% 98%;
+    --foreground: 215 25% 12%;
     
-    /* Primary - Deep Professional Blue */
-    --primary: 215 65% 15%;
-    --primary-foreground: 0 0% 100%;
-    --primary-light: 215 55% 25%;
-    --primary-dark: 215 70% 10%;
+    /* Primary - Deep Architectural Blue */
+    --primary: 215 45% 12%;
+    --primary-foreground: 0 0% 98%;
+    --primary-light: 215 40% 20%;
+    --primary-dark: 215 50% 8%;
+    --primary-gradient-start: 215 50% 8%;
+    --primary-gradient-mid: 215 45% 14%;
+    --primary-gradient-end: 215 40% 18%;
     
-    /* Accent - Construction Orange */
-    --accent: 24 100% 50%;
+    /* Accent - Industrial Orange */
+    --accent: 24 95% 48%;
     --accent-foreground: 0 0% 100%;
-    --accent-light: 24 100% 60%;
-    --accent-dark: 24 95% 40%;
+    --accent-light: 24 90% 55%;
+    --accent-dark: 24 100% 40%;
+    --accent-muted: 24 60% 50%;
     
-    /* Secondary - Neutral Gray */
-    --secondary: 220 14% 96%;
-    --secondary-foreground: 220 20% 15%;
+    /* Secondary - Cool Gray */
+    --secondary: 215 15% 94%;
+    --secondary-foreground: 215 25% 20%;
     
-    /* Muted for backgrounds */
-    --muted: 220 14% 96%;
-    --muted-foreground: 220 10% 45%;
+    /* Muted */
+    --muted: 215 12% 92%;
+    --muted-foreground: 215 12% 45%;
     
-    /* Card styling */
+    /* Card - Slight warm tint */
     --card: 0 0% 100%;
-    --card-foreground: 220 20% 10%;
+    --card-foreground: 215 25% 12%;
+    --card-elevated: 0 0% 100%;
     
     /* Popover */
     --popover: 0 0% 100%;
-    --popover-foreground: 220 20% 10%;
+    --popover-foreground: 215 25% 12%;
     
-    /* Destructive */
-    --destructive: 0 84% 60%;
+    /* States */
+    --destructive: 0 72% 51%;
     --destructive-foreground: 0 0% 100%;
-    
-    /* Success */
-    --success: 142 70% 45%;
+    --success: 152 60% 36%;
     --success-foreground: 0 0% 100%;
-    
-    /* Warning */
     --warning: 38 92% 50%;
     --warning-foreground: 0 0% 100%;
     
-    /* Border */
-    --border: 220 13% 91%;
-    --input: 220 13% 91%;
-    --ring: 215 65% 15%;
-    
-    /* Chart colors */
-    --chart-1: 24 100% 50%;
-    --chart-2: 215 65% 15%;
-    --chart-3: 142 70% 45%;
-    --chart-4: 38 92% 50%;
-    --chart-5: 280 60% 55%;
-    
-    /* Radius */
-    --radius: 0.5rem;
-    
-    /* Custom shadows */
-    --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
-    --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
-    --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
-    --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
-    
-    /* Sale badge */
+    /* Sale - Bright attention */
     --sale: 0 84% 60%;
     --sale-foreground: 0 0% 100%;
     
     /* Stock states */
-    --in-stock: 142 70% 45%;
+    --in-stock: 152 60% 36%;
     --low-stock: 38 92% 50%;
-    --out-of-stock: 0 84% 60%;
+    --out-of-stock: 0 72% 51%;
+    
+    /* Border & Input */
+    --border: 215 15% 88%;
+    --border-strong: 215 15% 75%;
+    --input: 215 15% 88%;
+    --ring: 24 95% 48%;
+    
+    /* Radius - More architectural, less friendly */
+    --radius: 0.375rem;
+    --radius-sm: 0.25rem;
+    --radius-lg: 0.5rem;
+    
+    /* Shadows - Subtle, professional */
+    --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.04);
+    --shadow-md: 0 2px 8px -2px rgb(0 0 0 / 0.08), 0 2px 4px -2px rgb(0 0 0 / 0.04);
+    --shadow-lg: 0 8px 24px -8px rgb(0 0 0 / 0.12), 0 4px 8px -4px rgb(0 0 0 / 0.04);
+    --shadow-card: 0 1px 3px 0 rgb(0 0 0 / 0.06), 0 1px 2px -1px rgb(0 0 0 / 0.06);
+    --shadow-card-hover: 0 4px 12px -4px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.06);
+    
+    /* Accent line width */
+    --accent-line: 3px;
   }
 
   .dark {
-    --background: 220 20% 8%;
-    --foreground: 220 14% 96%;
-    
-    --primary: 215 65% 55%;
+    --background: 215 25% 8%;
+    --foreground: 215 10% 92%;
+    --primary: 215 45% 55%;
     --primary-foreground: 0 0% 100%;
-    --primary-light: 215 55% 65%;
-    --primary-dark: 215 70% 45%;
-    
-    --accent: 24 100% 55%;
-    --accent-foreground: 0 0% 100%;
-    
-    --secondary: 220 14% 15%;
-    --secondary-foreground: 220 14% 96%;
-    
-    --muted: 220 14% 15%;
-    --muted-foreground: 220 10% 55%;
-    
-    --card: 220 18% 12%;
-    --card-foreground: 220 14% 96%;
-    
-    --popover: 220 18% 12%;
-    --popover-foreground: 220 14% 96%;
-    
-    --border: 220 13% 20%;
-    --input: 220 13% 20%;
-    --ring: 215 65% 55%;
+    --card: 215 20% 12%;
+    --card-foreground: 215 10% 92%;
+    --border: 215 15% 20%;
+    --muted: 215 15% 15%;
+    --muted-foreground: 215 10% 55%;
   }
 }
 
@@ -118,192 +102,310 @@
   
   html {
     scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
   
   body {
-    @apply bg-background text-foreground antialiased;
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    @apply bg-background text-foreground;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   }
   
-  /* Typography scale */
+  /* Typography - Strong hierarchy */
   h1, .h1 {
-    @apply text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight tracking-tight;
+    @apply text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-none;
+    letter-spacing: -0.03em;
   }
   
   h2, .h2 {
-    @apply text-2xl sm:text-3xl font-semibold leading-tight;
+    @apply text-2xl sm:text-3xl font-bold tracking-tight leading-tight;
+    letter-spacing: -0.02em;
   }
   
   h3, .h3 {
-    @apply text-xl sm:text-2xl font-semibold leading-snug;
+    @apply text-lg sm:text-xl font-semibold leading-snug tracking-tight;
   }
   
   h4, .h4 {
-    @apply text-lg sm:text-xl font-medium leading-snug;
+    @apply text-base sm:text-lg font-semibold leading-snug;
   }
   
   p {
     @apply leading-relaxed;
+  }
+  
+  /* Monospace for technical data */
+  .font-mono {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
   }
 }
 
 @layer components {
   /* Container */
   .container-wide {
-    @apply w-full max-w-[1536px] mx-auto px-4 sm:px-6 lg:px-8;
+    @apply w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8;
   }
   
-  /* Product card hover effect */
-  .product-card {
-    @apply bg-card rounded-lg border border-border overflow-hidden;
-    @apply hover:shadow-lg hover:border-primary/20;
-    transition: box-shadow 0.2s ease, border-color 0.2s ease;
+  /* ========================================
+     SIGNATURE PATTERN 1: PRICE BLOCK
+     ======================================== */
+  .price-block {
+    @apply relative pl-3;
   }
   
-  /* Sale badge */
-  .sale-badge {
-    @apply bg-[hsl(var(--sale))] text-[hsl(var(--sale-foreground))] px-2 py-0.5 text-xs font-semibold rounded;
+  .price-block::before {
+    content: '';
+    @apply absolute left-0 top-0 bottom-0 w-[3px] bg-accent rounded-full;
   }
   
-  /* Stock indicators */
-  .stock-in {
-    @apply text-[hsl(var(--in-stock))];
-  }
-  
-  .stock-low {
-    @apply text-[hsl(var(--low-stock))];
-  }
-  
-  .stock-out {
-    @apply text-[hsl(var(--out-of-stock))];
-  }
-  
-  /* Price styling */
   .price-current {
-    @apply text-lg font-bold text-foreground;
+    @apply text-2xl sm:text-3xl font-extrabold text-foreground tracking-tight;
+    font-feature-settings: "tnum";
+    letter-spacing: -0.02em;
   }
   
   .price-compare {
-    @apply text-sm text-muted-foreground line-through;
+    @apply text-sm text-muted-foreground line-through font-medium ml-2;
   }
   
   .price-discount {
-    @apply text-sm font-medium text-[hsl(var(--sale))];
+    @apply inline-flex items-center px-2 py-0.5 text-xs font-bold bg-sale text-sale-foreground ml-2;
   }
   
-  /* Header sticky */
-  .header-sticky {
-    @apply sticky top-0 z-50 bg-background/95 backdrop-blur-sm border-b border-border;
+  .price-vat {
+    @apply text-xs text-muted-foreground font-medium mt-0.5 block;
   }
   
-  /* Mega menu panel */
-  .mega-menu-panel {
-    @apply absolute top-full left-0 w-full bg-background border-b border-border shadow-lg;
+  /* ========================================
+     SIGNATURE PATTERN 2: ACCENT LINE
+     ======================================== */
+  .accent-line-left {
+    @apply relative pl-4;
   }
   
-  /* Trust strip */
-  .trust-strip {
-    @apply bg-muted py-2 text-sm text-muted-foreground;
+  .accent-line-left::before {
+    content: '';
+    @apply absolute left-0 top-0 h-full w-[3px] bg-accent;
   }
   
-  /* Filter sidebar */
+  .accent-line-top {
+    @apply relative pt-4;
+  }
+  
+  .accent-line-top::before {
+    content: '';
+    @apply absolute top-0 left-0 w-12 h-[3px] bg-accent;
+  }
+  
+  .accent-line-bottom {
+    @apply relative;
+  }
+  
+  .accent-line-bottom::after {
+    content: '';
+    @apply absolute bottom-0 left-0 w-full h-[3px] bg-accent;
+  }
+  
+  /* ========================================
+     SIGNATURE PATTERN 3: ACTION ZONE
+     ======================================== */
+  .action-zone {
+    @apply relative bg-secondary/50 p-4 sm:p-5 border border-border;
+  }
+  
+  .action-zone::before {
+    content: '';
+    @apply absolute top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-accent via-accent to-transparent;
+  }
+  
+  .action-zone-cta {
+    @apply w-full h-12 sm:h-14 text-base font-bold tracking-wide uppercase;
+    letter-spacing: 0.05em;
+  }
+  
+  /* ========================================
+     PRODUCT CARD - Professional Style
+     ======================================== */
+  .product-card {
+    @apply relative bg-card border border-border overflow-hidden flex flex-col;
+    @apply transition-all duration-200;
+  }
+  
+  .product-card:hover {
+    @apply border-border-strong;
+    box-shadow: var(--shadow-card-hover);
+  }
+  
+  .product-card-image {
+    @apply relative aspect-[4/3] bg-muted overflow-hidden;
+  }
+  
+  .product-card-image img {
+    @apply w-full h-full object-cover;
+    @apply transition-transform duration-300;
+  }
+  
+  .product-card:hover .product-card-image img {
+    @apply scale-105;
+  }
+  
+  .product-card-badges {
+    @apply absolute top-2 left-2 flex flex-col gap-1 z-10;
+  }
+  
+  .product-card-actions {
+    @apply absolute top-2 right-2 flex flex-col gap-1 z-10;
+    @apply opacity-0 translate-x-2 transition-all duration-200;
+  }
+  
+  .product-card:hover .product-card-actions {
+    @apply opacity-100 translate-x-0;
+  }
+  
+  .product-card-content {
+    @apply flex-1 p-4 flex flex-col;
+  }
+  
+  .product-card-brand {
+    @apply text-xs font-semibold text-muted-foreground uppercase tracking-wider;
+  }
+  
+  .product-card-title {
+    @apply text-sm font-semibold text-foreground leading-snug mt-1 line-clamp-2;
+    @apply hover:text-accent transition-colors;
+  }
+  
+  .product-card-meta {
+    @apply text-xs text-muted-foreground mt-1 font-mono;
+  }
+  
+  .product-card-price {
+    @apply mt-auto pt-3;
+  }
+  
+  .product-card-footer {
+    @apply p-4 pt-0 mt-auto;
+  }
+  
+  /* ========================================
+     BADGES - Designed, not default
+     ======================================== */
+  .badge-sale {
+    @apply inline-flex items-center px-2 py-1 text-xs font-bold uppercase tracking-wider;
+    @apply bg-sale text-sale-foreground;
+  }
+  
+  .badge-bestseller {
+    @apply inline-flex items-center px-2 py-1 text-xs font-bold uppercase tracking-wider;
+    @apply bg-primary text-primary-foreground;
+  }
+  
+  .badge-stock {
+    @apply inline-flex items-center gap-1.5 px-2 py-1 text-xs font-semibold;
+  }
+  
+  .badge-stock-in {
+    @apply bg-success/10 text-success;
+  }
+  
+  .badge-stock-low {
+    @apply bg-warning/10 text-warning;
+  }
+  
+  .badge-stock-out {
+    @apply bg-destructive/10 text-destructive;
+  }
+  
+  /* ========================================
+     HEADER - Professional
+     ======================================== */
+  .header-main {
+    @apply sticky top-0 z-50 bg-background/98 backdrop-blur-sm border-b border-border;
+  }
+  
+  .header-trust-strip {
+    @apply bg-primary text-primary-foreground py-2;
+  }
+  
+  /* ========================================
+     HERO - Architectural depth
+     ======================================== */
+  .hero-section {
+    @apply relative overflow-hidden;
+    background: linear-gradient(
+      135deg,
+      hsl(var(--primary-gradient-start)) 0%,
+      hsl(var(--primary-gradient-mid)) 50%,
+      hsl(var(--primary-gradient-end)) 100%
+    );
+  }
+  
+  .hero-section::before {
+    content: '';
+    @apply absolute inset-0 opacity-[0.03];
+    background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+  
+  .hero-section::after {
+    content: '';
+    @apply absolute bottom-0 left-0 right-0 h-32;
+    background: linear-gradient(to top, hsl(var(--primary-dark)), transparent);
+  }
+  
+  .hero-content {
+    @apply relative z-10;
+  }
+  
+  /* ========================================
+     CONTROL PANEL (PDP Right Column)
+     ======================================== */
+  .control-panel {
+    @apply bg-secondary/30 border border-border p-5 sm:p-6 space-y-5;
+  }
+  
+  .control-panel-section {
+    @apply pb-4 border-b border-border last:border-0 last:pb-0;
+  }
+  
+  .control-panel-label {
+    @apply text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-2;
+  }
+  
+  /* ========================================
+     BUTTONS - Authoritative
+     ======================================== */
+  .btn-primary {
+    @apply bg-accent text-accent-foreground font-bold uppercase tracking-wider;
+    @apply hover:bg-accent-dark transition-colors;
+    @apply h-12 px-6;
+  }
+  
+  .btn-secondary {
+    @apply bg-primary text-primary-foreground font-semibold;
+    @apply hover:bg-primary-light transition-colors;
+  }
+  
+  .btn-outline {
+    @apply border-2 border-border bg-transparent text-foreground font-semibold;
+    @apply hover:border-accent hover:text-accent transition-colors;
+  }
+  
+  /* ========================================
+     FILTER SIDEBAR
+     ======================================== */
   .filter-sidebar {
     @apply sticky top-24 h-fit max-h-[calc(100vh-8rem)] overflow-y-auto;
+    @apply pr-4;
   }
   
-  /* Quick view modal */
-  .quick-view-modal {
-    @apply fixed inset-0 z-50 flex items-center justify-center bg-black/60;
+  /* ========================================
+     UTILITIES
+     ======================================== */
+  .text-balance {
+    text-wrap: balance;
   }
   
-  /* Cart drawer */
-  .cart-drawer {
-    @apply fixed inset-y-0 right-0 z-50 w-full max-w-md bg-background shadow-xl;
-  }
-  
-  /* Compare bar */
-  .compare-bar {
-    @apply fixed bottom-0 left-0 right-0 z-40 bg-primary text-primary-foreground shadow-2xl;
-  }
-  
-  /* Mobile filter sheet */
-  .mobile-filter-sheet {
-    @apply fixed inset-x-0 bottom-0 z-50 bg-background rounded-t-xl shadow-2xl;
-  }
-  
-  /* VAT toggle */
-  .vat-toggle {
-    @apply flex items-center gap-2 px-3 py-1.5 rounded-full border border-border text-sm font-medium;
-    @apply hover:bg-secondary cursor-pointer;
-  }
-  
-  .vat-toggle.active {
-    @apply bg-primary text-primary-foreground border-primary;
-  }
-  
-  /* Breadcrumb */
-  .breadcrumb-item {
-    @apply text-sm text-muted-foreground hover:text-foreground;
-  }
-  
-  /* Image zoom container */
-  .image-zoom-container {
-    @apply relative overflow-hidden cursor-zoom-in;
-  }
-  
-  /* Skeleton loader */
-  .skeleton {
-    @apply animate-pulse bg-muted rounded;
-  }
-}
-
-@layer utilities {
-  /* Animations */
-  .animate-fade-in {
-    animation: fadeIn 0.3s ease-in-out;
-  }
-  
-  .animate-slide-up {
-    animation: slideUp 0.3s ease-out;
-  }
-  
-  .animate-slide-down {
-    animation: slideDown 0.3s ease-out;
-  }
-  
-  @keyframes fadeIn {
-    from { opacity: 0; }
-    to { opacity: 1; }
-  }
-  
-  @keyframes slideUp {
-    from { 
-      opacity: 0;
-      transform: translateY(10px);
-    }
-    to { 
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-  
-  @keyframes slideDown {
-    from { 
-      opacity: 0;
-      transform: translateY(-10px);
-    }
-    to { 
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-  
-  /* Focus visible ring */
-  .focus-ring {
-    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2;
-  }
-  
-  /* Truncate multi-line */
   .line-clamp-2 {
     display: -webkit-box;
     -webkit-line-clamp: 2;
@@ -319,28 +421,48 @@
   }
 }
 
-/* Debug wrapper */
-@layer base {
-  [data-debug-wrapper="true"] {
-    display: contents !important;
+@layer utilities {
+  /* Animations */
+  .animate-fade-in {
+    animation: fadeIn 0.2s ease-out;
+  }
+  
+  .animate-slide-up {
+    animation: slideUp 0.3s ease-out;
+  }
+  
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
   }
 }
 
-/* Scrollbar styling */
+/* Scrollbar - Minimal */
 ::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+  width: 6px;
+  height: 6px;
 }
 
 ::-webkit-scrollbar-track {
-  background: hsl(var(--muted));
+  background: transparent;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: hsl(var(--muted-foreground) / 0.3);
-  border-radius: 4px;
+  background: hsl(var(--border-strong));
+  border-radius: 3px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: hsl(var(--muted-foreground) / 0.5);
+  background: hsl(var(--muted-foreground));
+}
+
+/* Selection */
+::selection {
+  background: hsl(var(--accent) / 0.15);
+  color: hsl(var(--foreground));
 }
