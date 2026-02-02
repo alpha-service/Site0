@@ -18,13 +18,14 @@ export const CookieBanner = () => {
     functional: false,
   });
 
-  useEffect(() => {
-    // Check if consent was already given
-    const consent = localStorage.getItem('cookie-consent');
-    if (!consent) {
-      setIsVisible(true);
+  // Check if consent was already given on initial render
+  const [isVisible, setIsVisible] = useState(() => {
+    if (typeof window !== 'undefined') {
+      const consent = localStorage.getItem('cookie-consent');
+      return !consent;
     }
-  }, []);
+    return false;
+  });
 
   const handleAcceptAll = () => {
     const allAccepted = {

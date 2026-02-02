@@ -109,7 +109,7 @@ export const translations = {
     relatedProducts: 'Gerelateerde producten',
     frequentlyBought: 'Vaak samen gekocht',
     sku: 'Artikelnummer',
-    brand: 'Merk',
+    productBrand: 'Merk',
     quantity: 'Aantal',
     selectVariant: 'Kies variant',
     
@@ -291,7 +291,7 @@ export const translations = {
     relatedProducts: 'Produits similaires',
     frequentlyBought: 'Souvent achetés ensemble',
     sku: 'Référence',
-    brand: 'Marque',
+    productBrand: 'Marque',
     quantity: 'Quantité',
     selectVariant: 'Choisir variante',
     
