@@ -15,7 +15,6 @@ import {
 import { useLanguageStore } from '@/store';
 import { useTranslation } from '@/data/translations';
 import { categories } from '@/data/mockData';
-import { Separator } from '@/components/ui/separator';
 
 export const Footer = () => {
   const { locale } = useLanguageStore();
